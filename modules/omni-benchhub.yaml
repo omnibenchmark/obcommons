@@ -1,0 +1,22 @@
+name: omni-benchhub
+description: >
+  Gather collector that exports the results of a benchmark as a BenchHub BenchmarkInsights
+  table: one long CSV with the fixed columns datasetID, method, evidence, metric, result,
+  plus a metadata table with one row per method. Benchmark-agnostic: it reads per-node
+  tables of scored items (CSV, TSV or JSON lines), and the plan names the metric columns,
+  the evidence column and the stages and parameters that identify a dataset and a method.
+  Tested against BenchHub's own BenchmarkInsights class.
+repository:
+  url: https://github.com/omnibenchmark/omni-benchhub.git
+  commit: e01a15e
+stage: report
+requires: 0.8.0
+category: generic
+tags: [export, benchhub, gather, metrics, report]
+authors:
+  - name: omnibenchmark
+    github: omnibenchmark
+license: MIT
+inputs: [gather.lineage]
+outputs: [evalSummary.csv, metadata.csv]
+environments: [conda, apptainer]
